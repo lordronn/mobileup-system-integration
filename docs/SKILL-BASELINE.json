@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "scope": ".agents/skills",
+  "provenance": {
+    "source_revision": "327f7df908212dbec67fb22f85cb9537c3619806",
+    "approval_manifest_sha256": "c861862db5cf3a667aedad013bdf9f88ff177c7776d62892c244d99461d69c09",
+    "note": "Existing accepted 20-skill set, exactly matching the committed tree at the recorded revision. Ten SKILL.md files (four additions and six updates) and shared Matt Pocock license matched the separately approved package. Remaining baseline inherited from previous acceptance; no retroactive per-version approvals claimed. Three additional instruction-only skills version 1.0.0, confirmed for the Java/Spring integration assignment, exactly match its approved manifest. Original 26 file records retained; recorded source_revision anchors the original set.",
+    "prior_approval_manifest_sha256": "cd6f13d3d1a55dfc7fdb326e4e144d5e4a8b42a614140674fe3b536aeff885d1",
+    "approved_additions": [
+      {
+        "name": "integration-verification",
+        "version": "1.0.0",
+        "scope": "Java/Spring and React/TypeScript integration project"
+      },
+      {
+        "name": "java-spring-development",
+        "version": "1.0.0",
+        "scope": "Java/Spring and React/TypeScript integration project"
+      },
+      {
+        "name": "react-typescript-development",
+        "version": "1.0.0",
+        "scope": "Java/Spring and React/TypeScript integration project"
+      }
+    ]
+  },
+  "skills": [
+    "architect",
+    "browser-verification",
+    "code-review",
+    "codebase-design",
+    "diagnosing-bugs",
+    "domain-modeling",
+    "frontend-design",
+    "grill-me",
+    "grill-with-docs",
+    "grilling",
+    "implement-spec",
+    "integration-verification",
+    "java-spring-development",
+    "pstack-research",
+    "react-typescript-development",
+    "retro",
+    "tdd",
+    "to-spec",
+    "to-tickets",
+    "typescript-best-practices",
+    "verification-workflow",
+    "verify-notes",
+    "web-design-guidelines"
+  ],
+  "files": [
+    {
+      "path": ".agents/skills/LICENSE-ANTHROPIC",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "size": 10174,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/LICENSE-MATT-POCOCK",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "size": 1068,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/LICENSE-PLAYWRIGHT",
+      "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+      "size": 11552,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/LICENSE-PSTACK",
+      "sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+      "size": 1067,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/LICENSE-VERCEL",
+      "sha256": "6cd1609c9c12233507cdd2ce0d32e9a721e3c27494951be06b90090deeeb7af2",
+      "size": 1068,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/architect/SKILL.md",
+      "sha256": "f33fa2b03305eb86f5e236f4aa3da3b964b17149c02837a39f69875b499f3c7e",
+      "size": 3338,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/browser-verification/SKILL.md",
+      "sha256": "206a3f0848dc58711b7925fecc866984fd27e84273a7c3fa4748062f4700e61f",
+      "size": 3582,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/code-review/SKILL.md",
+      "sha256": "993b12d9c2d9d03a8b8305caa9778426ccad64966b8e12e67e0b89177b684145",
+      "size": 3455,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/codebase-design/SKILL.md",
+      "sha256": "25936e8e2a94e1245835709b23b5e023577155f7a0d01e71ca831331d8a0b36f",
+      "size": 4534,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/diagnosing-bugs/SKILL.md",
+      "sha256": "8a914011d6f4104bf84799c410c2c8aa6c8e8618302ed83cc4dcdcd3ac2fba0e",
+      "size": 2076,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/domain-modeling/SKILL.md",
+      "sha256": "9c88a8fe4001533820ac11b03d78b319ca179e44e0edcd288cc749965edc38c8",
+      "size": 1638,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/frontend-design/SKILL.md",
+      "sha256": "b4022630debfe407fb560945aff3e7b64c5b666a509b3bfa71325cab5d6bed97",
+      "size": 2793,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/grill-me/SKILL.md",
+      "sha256": "6eda1920b83ecfe2d2ee95a80123650aebf327ac283d10575caa5576c7367dd5",
+      "size": 609,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/grill-with-docs/SKILL.md",
+      "sha256": "e946b164edf3120c4dc31a139830bed9e8f0097cc1788e6dae7813a4af258bef",
+      "size": 2820,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/grilling/SKILL.md",
+      "sha256": "1280a6d167d16c5cd6f4ed98e2afd983db6f6c5b7cc2d7d53ea263c8c412087a",
+      "size": 2053,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/implement-spec/SKILL.md",
+      "sha256": "11757e452c5cc80368c7bae6050352f67b152637d15f375259ddfb1b15203658",
+      "size": 5525,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/integration-verification/SKILL.md",
+      "sha256": "619a6f2f57fb7df9dd8020fa1272d486af85ecef3ef3aa4e7fdf355ea6769b8c",
+      "size": 3033,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/java-spring-development/SKILL.md",
+      "sha256": "da92d888ed51d039ef1ece2224d8d39883e1b0bda2057d92c416b11ec6e6475e",
+      "size": 3124,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/pstack-research/SKILL.md",
+      "sha256": "c2a5a24a390ad59062010d689f9561f0caa2a97378922538752e0dc98535160f",
+      "size": 3836,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/react-typescript-development/SKILL.md",
+      "sha256": "d1c6ae5d6c666ce81509e81ddfa9b66fdbcd87f539b1e186591d6c8207c625ae",
+      "size": 2428,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/retro/SKILL.md",
+      "sha256": "bec75ed28735bbab25295f0530a049650da4c8cb4fdcfac1d0359e5776f3cbe2",
+      "size": 3575,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/tdd/SKILL.md",
+      "sha256": "4d54412d856f38b47306a85d08aea9820756136906196d9c5e519283fd4a58bc",
+      "size": 1712,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/to-spec/SKILL.md",
+      "sha256": "45aa8b176c37954d799aa5603c7f2bb2bd67bd7d285b818aacf873a3bacd883b",
+      "size": 1971,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/to-tickets/SKILL.md",
+      "sha256": "8c5dc67bf177b18a92851072c191c71f89ee427bd222da5beac56df938e5f6ab",
+      "size": 2794,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/typescript-best-practices/SKILL.md",
+      "sha256": "79ed60e14cb63165dbd97c57f86dc853922faf3e4fad58e2046fb26d88769a49",
+      "size": 2144,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/verification-workflow/SKILL.md",
+      "sha256": "da451b1335948261c752a6605da859347419706f1d85b54d3814587b7bdd3085",
+      "size": 6320,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/verify-notes/SKILL.md",
+      "sha256": "3c493f95214f064904791328d5a76b9d57f5aeef4deaa1aded66086dcd1009e7",
+      "size": 7582,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/web-design-guidelines/SKILL.md",
+      "sha256": "ac93a662f4982284f043d16694c317ae757ee9f95aaa89d2ecd5cfbde2d3d08e",
+      "size": 2391,
+      "mode": 420
+    },
+    {
+      "path": ".agents/skills/web-design-guidelines/references/command.md",
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+      "size": 8055,
+      "mode": 420
+    }
+  ]
+}

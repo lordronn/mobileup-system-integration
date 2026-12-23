@@ -1,0 +1,28 @@
+# Local configuration and runtime data
+.env
+.env.*
+!.env.example
+.project-memory/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+.DS_Store
+__pycache__/
+
+# App dependencies and generated files
+node_modules/
+.nuxt/
+.output/
+dist/
+coverage/
+apps/backend/src/generated/
+test-results/
+playwright-report/
+
+# Local verification evidence
+artifacts/
+evidence/
