@@ -29,12 +29,13 @@ def config_path(name):
 def initialize(name, port=None):
     path = config_path(name)
     if path.exists():
+        settings(name)
         return
     first = port if port is not None else PORTS[name.split("-")[0]]
     if not 1024 <= first <= 65533:
         raise SystemExit("Первый порт должен быть от 1024 до 65533")
     values = {key: secrets.token_hex(24) for key in SECRETS}
-    values.update(DEMO_PASSWORD=secrets.token_hex(6),
+    values.update(INSTANCE_ID=secrets.token_hex(8), DEMO_PASSWORD=secrets.token_hex(6),
                   WEB_PORT=first, EMU_PORT=first + 1, APP_PORT=first + 2,
                   EMU_PROFILE="demo" if name == "demo" else "test")
     with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as out:
@@ -47,18 +48,30 @@ def settings(name):
     path = config_path(name)
     if not path.is_file():
         raise SystemExit(f"Сначала выполните python3 scripts/stand.py --stand {name} init")
-    values = dict(line.split("=", 1) for line in path.read_text().splitlines()
-                  if line and not line.startswith("#"))
+    values = {}
+    for line in path.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        key, separator, value = line.partition("=")
+        if not separator or not key or key != key.strip() or key in values:
+            raise SystemExit(f"Некорректная или повторная настройка в {path.name}")
+        values[key] = value
+    if "INSTANCE_ID" in values and not re.fullmatch("[0-9a-f]{16}", values["INSTANCE_ID"]):
+        raise SystemExit(f"Некорректный INSTANCE_ID в {path.name}")
     if not all(values.get(key) for key in SECRETS) or len({values[x] for x in SECRETS}) != len(SECRETS):
         raise SystemExit("Проверьте наличие и независимость ключей в локальной конфигурации")
     return values
 
 
 def compose(name, *args, **kwargs):
+    config = settings(name)
     project = "mobileup-cert" + ("" if name == "demo" else "-" + name)
+    # Old configurations must still address their original database volume.
+    if "INSTANCE_ID" in config:
+        project += "-" + config["INSTANCE_ID"]
     command = ["docker", "compose", "--env-file", str(config_path(name)), "-p", project,
                "-f", "compose.yaml", *args]
-    return subprocess.run(command, cwd=ROOT, env={**os.environ, **settings(name)}, check=True,
+    return subprocess.run(command, cwd=ROOT, env={**os.environ, **config}, check=True,
                           **kwargs)
 
 
