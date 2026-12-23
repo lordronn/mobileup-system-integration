@@ -1,0 +1,10 @@
+**
+!frontend/
+!frontend/**
+!infra/nginx.conf
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.env*
+frontend/*.log
+frontend/*.tsbuildinfo

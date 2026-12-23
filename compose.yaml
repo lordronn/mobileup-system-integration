@@ -1,0 +1,76 @@
+name: mobileup-cert
+
+x-exchange: &exchange
+  DELIVERY_TOKEN: ${DELIVERY_TOKEN:?Run python3 scripts/stand.py init}
+  CALLBACK_TOKEN: ${CALLBACK_TOKEN:?Missing callback token}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: certbootstrap
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${BOOTSTRAP_PASSWORD:?Missing bootstrap password}
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Missing application database password}
+      EMU_DB_PASSWORD: ${EMU_DB_PASSWORD:?Missing emulator database password}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./infra/init-databases.sql:/docker-entrypoint-initdb.d/01-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U certbootstrap -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [storage]
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *exchange
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/certapp
+      SPRING_DATASOURCE_USERNAME: certapp
+      SPRING_DATASOURCE_PASSWORD: ${APP_DB_PASSWORD}
+      EMULATOR_URL: http://emulator:8080
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Missing demo password}
+    networks: [storage, exchange, public]
+    ports:
+      - "127.0.0.1:${APP_PORT:-18082}:8080"
+
+  emulator:
+    build: ./emulator
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *exchange
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/certemu
+      SPRING_DATASOURCE_USERNAME: certemu
+      SPRING_DATASOURCE_PASSWORD: ${EMU_DB_PASSWORD}
+      CALLBACK_URL: http://backend:8080/internal/results
+      SPRING_PROFILES_ACTIVE: ${EMU_PROFILE:-default}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    networks: [storage, exchange]
+    ports:
+      - "127.0.0.1:${EMU_PORT:-18081}:8080"
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/web.Dockerfile
+    depends_on: [backend]
+    networks: [public]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-18080}:80"
+
+volumes:
+  pg-data:
+
+networks:
+  public: {}
+  exchange: {}
+  storage:
+    internal: true

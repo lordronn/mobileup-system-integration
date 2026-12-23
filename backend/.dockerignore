@@ -1,0 +1,8 @@
+*
+!pom.xml
+!src/
+!src/main/
+!src/main/**
+
+target
+.env*

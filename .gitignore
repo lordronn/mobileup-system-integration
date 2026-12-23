@@ -26,3 +26,9 @@ playwright-report/
 # Local verification evidence
 artifacts/
 evidence/
+
+# Java build outputs and local editor state
+target/
+.idea/
+*.iml
+*.tsbuildinfo

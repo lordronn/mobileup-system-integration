@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: certificate-emulator
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 1500
+      initialization-fail-timeout: 5000
+  task:
+    scheduling:
+      pool:
+        size: 2
+  jackson:
+    deserialization:
+      fail-on-trailing-tokens: true
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+  tomcat:
+    threads:
+      max: 100
+    max-swallow-size: 65536
+emulator:
+  delivery-token: ${DELIVERY_TOKEN}
+  callback-token: ${CALLBACK_TOKEN}
+  callback-url: ${CALLBACK_URL}
+  admin-token: ${ADMIN_TOKEN:}
